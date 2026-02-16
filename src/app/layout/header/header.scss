@@ -1,0 +1,125 @@
+.header {
+  background: linear-gradient(135deg, #dc143c 0%, #a00d2e 100%);
+  box-shadow: 0 2px 8px rgba(220, 20, 60, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  .nav {
+    display: flex;
+    gap: 2rem;
+    flex: 1;
+    justify-content: center;
+
+    a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: #ffffff;
+        transition: width 0.3s ease;
+      }
+
+      &:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      &.active {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.15);
+
+        &::after {
+          width: 60%;
+        }
+      }
+    }
+  }
+
+  .actions {
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background: #ffffff;
+      color: #dc143c;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background: #f5f5f5;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    .container {
+      height: 60px;
+    }
+
+    .nav {
+      gap: 1rem;
+
+      a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    .brand {
+      font-size: 1.25rem;
+    }
+
+    .actions .btn {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+    }
+  }
+}

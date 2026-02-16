@@ -1,1 +1,13 @@
 <p>dashboard works!</p>
+
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  
+  <div *ngIf="loading">Loading...</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+  
+  <div *ngIf="me && !loading">
+    <pre>{{ me | json }}</pre>
+  </div>
+</div>
