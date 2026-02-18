@@ -1,13 +1,108 @@
-<p>dashboard works!</p>
+<div class="dash">
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">MCC</div>
+      <div class="brand-text">
+        <div class="title">MoralMatrix</div>
+        <div class="subtitle">Mabalacat City College • Super Admin Console</div>
+      </div>
+    </div>
 
-<div class="dashboard">
-  <h1>Dashboard</h1>
-  
-  <div *ngIf="loading">Loading...</div>
-  
-  <div *ngIf="error" class="error">{{ error }}</div>
-  
-  <div *ngIf="me && !loading">
-    <pre>{{ me | json }}</pre>
+    <div class="topbar-actions">
+      <button class="btn ghost" (click)="loadMe()">Refresh</button>
+      <button class="btn danger" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <a routerLink="/dashboard" class="nav-link active">Overview</a>
+        <a routerLink="/students" class="nav-link">Students</a>
+        <a routerLink="/violations" class="nav-link">Violations</a>
+        <a routerLink="/reports" class="nav-link">Reports</a>
+        <a routerLink="/users" class="nav-link">Users & Roles</a>
+        <a routerLink="/settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="label">Quick Tip</div>
+        <div class="text">
+          Start by creating staff users (Guidance, Admin, Faculty), then import students.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <section class="panel">
+        <div class="panel-head">
+          <h1>Dashboard</h1>
+          <span class="pill">Role: {{ me?.role || 'superadmin' }}</span>
+        </div>
+
+        <div *ngIf="loading" class="state">Loading profile…</div>
+        <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+        <div *ngIf="!loading && me" class="grid">
+          <!-- Profile -->
+          <div class="card profile">
+            <div class="avatar">{{ (me.name || me.email || 'SA').slice(0,2).toUpperCase() }}</div>
+            <div class="info">
+              <div class="name">{{ me.name || 'Super Admin' }}</div>
+              <div class="meta">{{ me.email }}</div>
+              <div class="meta muted">Mabalacat City College</div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="card stat">
+            <div class="kpi">{{ stats.totalStudents }}</div>
+            <div class="kpi-label">Total Students</div>
+          </div>
+
+          <div class="card stat">
+            <div class="kpi">{{ stats.totalViolationsToday }}</div>
+            <div class="kpi-label">Violations Today</div>
+          </div>
+
+          <div class="card stat">
+            <div class="kpi">{{ stats.pendingReviews }}</div>
+            <div class="kpi-label">Pending Reviews</div>
+          </div>
+
+          <div class="card stat">
+            <div class="kpi">{{ stats.activeUsers }}</div>
+            <div class="kpi-label">Active Users</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Recent Activity</h2>
+          <span class="muted">Latest system actions</span>
+        </div>
+
+        <div class="table">
+          <div class="row head">
+            <div>When</div>
+            <div>Action</div>
+            <div>By</div>
+            <div>Tag</div>
+          </div>
+
+          <div class="row" *ngFor="let r of recent">
+            <div>{{ r.when | date:'medium' }}</div>
+            <div class="strong">{{ r.action }}</div>
+            <div>{{ r.by }}</div>
+            <div><span class="tag">{{ r.tag }}</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 </div>

@@ -1,0 +1,89 @@
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>Users & Roles</h1>
+      <p>Create staff accounts for MoralMatrix (Super Admin only).</p>
+    </div>
+    <button class="btn ghost" (click)="loadRolesAndUsers()">Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="state">Loading…</div>
+  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+  <div *ngIf="!loading && success" class="state success">{{ success }}</div>
+
+  <div class="grid" *ngIf="!loading">
+    <!-- Create user form -->
+    <section class="card">
+      <h2>Add User</h2>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+        <label>
+          <span>Name</span>
+          <input type="text" formControlName="name" placeholder="e.g. Juan Dela Cruz" />
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input type="email" formControlName="email" placeholder="e.g. juan@mcc.edu.ph" />
+        </label>
+
+        <label>
+          <span>Role</span>
+          <select formControlName="role">
+            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label>
+            <span>Password</span>
+            <input type="password" formControlName="password" placeholder="min 8 chars" />
+          </label>
+
+          <label>
+            <span>Confirm</span>
+            <input type="password" formControlName="password_confirmation" placeholder="repeat password" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" (click)="generatePassword()">Generate Password</button>
+          <button type="submit" class="btn primary" [disabled]="saving">
+            {{ saving ? 'Creating…' : 'Create User' }}
+          </button>
+        </div>
+
+        <div class="hint">
+          Roles:
+          <b>admin</b> (manages records),
+          <b>guidance</b> (reviews cases),
+          <b>faculty</b> (reports violations),
+          <b>superadmin</b> (full access).
+        </div>
+      </form>
+    </section>
+
+    <!-- Users list -->
+    <section class="card">
+      <h2>Existing Users</h2>
+
+      <div class="table">
+        <div class="trow thead">
+          <div>ID</div>
+          <div>Name</div>
+          <div>Email</div>
+          <div>Role</div>
+          <div>Created</div>
+        </div>
+
+        <div class="trow" *ngFor="let u of users">
+          <div>{{ u.id }}</div>
+          <div class="strong">{{ u.name }}</div>
+          <div>{{ u.email }}</div>
+          <div><span class="pill">{{ u.role }}</span></div>
+          <div>{{ u.created_at | date:'mediumDate' }}</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

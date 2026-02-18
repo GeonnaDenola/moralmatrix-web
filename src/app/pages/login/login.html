@@ -1,1 +1,23 @@
-<p>login works!</p>
+<div class="login">
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1>Login</h1>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="you@example.com" />
+    <small class="hint" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      Enter a valid email.
+    </small>
+
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+    <small class="hint" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+      Password is required.
+    </small>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Sign in' }}
+    </button>
+  </form>
+</div>
